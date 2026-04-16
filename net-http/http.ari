@@ -1,0 +1,62 @@
+// aricode-stdlib / net-http
+// Minimal HTTP server helpers
+// Uses builtins: socket_create, socket_opt, socket_bind, socket_listen,
+//                socket_accept, socket_send, ip4, str_new, mem_free
+
+// http_listen — Create a TCP server socket on the given port.
+// Sets SO_REUSEADDR, binds to 0.0.0.0, listens with backlog 16.
+// Returns the server fd on success, or a negative errno on failure.
+fn http_listen(port: i32) -> i32 {
+    let fd: i32 = socket_create();
+    if (fd < 0) {
+        return fd;
+    }
+
+    // SO_REUSEADDR = option 2, value 1
+    socket_opt(fd, 2, 1);
+
+    // Bind to 0.0.0.0:<port>
+    let addr: i32 = ip4(0, 0, 0, 0);
+    let rc: i32 = socket_bind(fd, addr, port);
+    if (rc < 0) {
+        socket_close(fd);
+        return rc;
+    }
+
+    // Listen with backlog of 16
+    rc = socket_listen(fd, 16);
+    if (rc < 0) {
+        socket_close(fd);
+        return rc;
+    }
+
+    return fd;
+}
+
+// http_respond — Send an HTTP 200 OK response with the given body.
+// client: the accepted client fd
+// body:   pointer to body data (string or buffer)
+// body_len: length of body in bytes
+// Returns bytes sent or negative errno.
+fn http_respond(client: i32, body: i32, body_len: i32) -> i32 {
+    let header: i32 = str_new("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\n");
+    let sent: i32 = socket_send(client, header, str_len(header));
+    mem_free(header);
+
+    if (sent < 0) {
+        return sent;
+    }
+
+    sent = socket_send(client, body, body_len);
+    return sent;
+}
+
+// http_respond_404 — Send an HTTP 404 Not Found response.
+// client: the accepted client fd
+// Returns bytes sent or negative errno.
+fn http_respond_404(client: i32) -> i32 {
+    let resp: i32 = str_new("HTTP/1.1 404 Not Found\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\n404 Not Found\n");
+    let sent: i32 = socket_send(client, resp, str_len(resp));
+    mem_free(resp);
+    return sent;
+}
