@@ -26,6 +26,25 @@ Planned projects (`db-mariadb/`, `db-clickhouse/`, `net-ws/`,
 `collections-map/`) remain tracked by this umbrella until they are
 stable enough to be extracted into their own public repo.
 
+## Project layout convention
+
+Every published project follows the same shape:
+
+```
+aricode-<name>/
+├── README.md
+├── <name>.ari        # or multiple .ari source files
+├── examples/         # short how-to scripts users can run
+└── tests/            # regression suite; each test is its own ./main
+```
+
+Benchmarks live in a **separate private repo**
+(`AriCodeLabs/aricode-sparring`) so the public surface stays lean.
+Promote a planned project by (1) building it in-place here,
+(2) adding `examples/` + `tests/`, (3) creating the GitHub repo and
+moving it into its own nested git repo, (4) adding the folder to the
+umbrella `.gitignore`.
+
 ## Usage
 
 Each consumer project clones only the stdlib modules it needs, e.g.:

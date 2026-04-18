@@ -7,11 +7,3 @@
 /aricode-ml/
 /aricode-net-http/
 /aricode-collections-vec/
-
-# Experimental math sandbox: benchmark + precision-levels work-in-progress.
-# Promote to aricode-math when stable.
-math/bench_*
-math/test*
-math/core.ari
-math/precision_full.ari
-math/print.ari
