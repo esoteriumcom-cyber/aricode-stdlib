@@ -1,39 +1,44 @@
-# aricode-stdlib
+# aricode-stdlib (private umbrella)
 
-Standard libraries for the [Aricode](https://github.com/Lynx-Boss/aricode) compiler. Each project is independent — install only what you need.
+Local workspace for AriCodeLabs stdlib development. Each project is its
+own public repository under the `AriCodeLabs` GitHub organization.
 
 ## Projects
 
-| Project | Description | Status |
+| Project | Public repo | Status |
 |---------|-------------|--------|
-| [math](math/) | Trigonometry, power, activation functions | Ready |
-| [ml](ml/) | Dense layers, SGD optimizer, loss functions | Ready |
-| [net-http](net-http/) | HTTP server helpers | Ready |
-| [net-ws](net-ws/) | WebSocket server | Planned |
-| [collections-vec](collections-vec/) | Dynamic integer vector | Ready |
-| [collections-map](collections-map/) | Hash map | Planned |
-| [db-mariadb](db-mariadb/) | MariaDB/MySQL connector | Planned |
-| [db-clickhouse](db-clickhouse/) | ClickHouse connector | Planned |
+| math              | [AriCodeLabs/aricode-math](https://github.com/AriCodeLabs/aricode-math) | Published |
+| ml                | [AriCodeLabs/aricode-ml](https://github.com/AriCodeLabs/aricode-ml) | Published |
+| net-http          | [AriCodeLabs/aricode-net-http](https://github.com/AriCodeLabs/aricode-net-http) | Published |
+| collections-vec   | [AriCodeLabs/aricode-collections-vec](https://github.com/AriCodeLabs/aricode-collections-vec) | Published |
+| net-ws            | — | Planned |
+| collections-map   | — | Planned |
+| db-mariadb        | — | Planned |
+| db-clickhouse     | — | Planned |
+
+## Layout
+
+Published projects live in nested folders (`aricode-math/`, `aricode-ml/`,
+…) — each is an independent git repo with its own remote. The outer
+umbrella ignores them via `.gitignore`.
+
+Planned projects (`db-mariadb/`, `db-clickhouse/`, `net-ws/`,
+`collections-map/`) remain tracked by this umbrella until they are
+stable enough to be extracted into their own public repo.
 
 ## Usage
 
-```aricode
-import "../aricode-stdlib/math/trig.ari" as trig;
-import "../aricode-stdlib/net-http/http.ari" as http;
+Each consumer project clones only the stdlib modules it needs, e.g.:
 
-fn main() -> i32 {
-    print_float(trig.math_sin(1.5708));
-
-    let srv: i32 = http.http_listen(8080);
-    // ...
-    return 0;
-}
+```
+git clone git@github.com:AriCodeLabs/aricode-math.git
+git clone git@github.com:AriCodeLabs/aricode-net-http.git
 ```
 
-## Requirements
-
-- Aricode compiler (`aric`) v0.1.0+
-- Linux x86_64
+```aricode
+import "aricode-math/trig.ari" as trig;
+import "aricode-net-http/http.ari" as http;
+```
 
 ## License
 
