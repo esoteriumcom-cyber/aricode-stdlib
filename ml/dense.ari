@@ -20,13 +20,13 @@ fn dense_forward(weights: i32, bias: i32, input: i32, output: i32, n_in: i32, n_
     return 0;
 }
 
-fn dense_apply_relu(arr: i32, n: i32) -> i32 {
+fn dense_apply_relu(buf: i32, n: i32) -> i32 {
     // In-place ReLU activation
     let i: i32 = 0;
     while (i < n) {
-        let v: f64 = arr_f64_get(arr, i);
+        let v: f64 = arr_f64_get(buf, i);
         if (v < 0.0) {
-            arr_f64_set(arr, i, 0.0);
+            arr_f64_set(buf, i, 0.0);
         }
         i += 1;
     }
